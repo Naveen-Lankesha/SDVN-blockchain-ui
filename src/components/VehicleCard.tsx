@@ -18,18 +18,18 @@ const VehicleCard: FC<VehicleCardProps> = ({ vehicle, onClick }) => {
       whileHover={{ scale: 1.05 }}
       transition={{ duration: 0.2 }}
       onClick={() => onClick(vehicle)}
-      className={`relative p-4 rounded-lg cursor-pointer border-2 border-opacity-50 
-                  bg-gradient-to-br ${trustLevel.color} bg-opacity-20 backdrop-blur-sm
-                  hover:border-opacity-100 transition-all duration-300`}
+      className={`relative p-4 rounded-lg cursor-pointer border-2 border-opacity-30 
+                  bg-gradient-to-br ${trustLevel.color} bg-opacity-10 backdrop-blur-sm
+                  hover:border-opacity-60 transition-all duration-300`}
       style={{
         borderColor: trustLevel.color.includes("red")
-          ? "#ff073a"
+          ? "#cc0530"
           : trustLevel.color.includes("yellow")
-          ? "#ffed4e"
+          ? "#ccbe3e"
           : trustLevel.color.includes("blue")
-          ? "#00d9ff"
-          : "#39ff14",
-        boxShadow: trustLevel.glowColor,
+          ? "#00a8cc"
+          : "#2acc10",
+        boxShadow: "none",
       }}
     >
       {/* Vehicle ID Header */}
@@ -51,9 +51,9 @@ const VehicleCard: FC<VehicleCardProps> = ({ vehicle, onClick }) => {
       {/* Overall Trust Score */}
       <div className="text-center mb-3">
         <div className="text-3xl font-bold text-white mb-1">
-          {vehicle.overallTrustScore}
+          {Math.round(vehicle.overallTrustScore)}
         </div>
-        <div className="text-xs text-gray-400">Overall Trust Score</div>
+        <div className="text-xs text-gray-800">Overall Trust Score</div>
       </div>
 
       {/* Mini Trust Scores Grid */}
@@ -87,23 +87,23 @@ const VehicleCard: FC<VehicleCardProps> = ({ vehicle, onClick }) => {
             }`}
           >
             <div className="font-bold">{score.label}</div>
-            <div className="text-[10px]">{score.value}</div>
+            <div className="text-[10px]">{Math.round(score.value)}</div>
           </div>
         ))}
       </div>
 
       {/* Attack Indicator */}
       {vehicle.detectedAttacks.length > 0 && (
-        <div className="text-xs text-cyber-red flex items-center gap-1 mt-2">
+        <div className="text-xs text-gray-800 flex items-center gap-1 mt-2">
           <span className="animate-pulse">⚠</span>
           <span>{vehicle.detectedAttacks.length} attack(s)</span>
         </div>
       )}
 
       {/* Hover Indicator */}
-      <div className="absolute bottom-2 right-2 text-xs text-gray-500">
+      {/* <div className="absolute bottom-2 right-2 text-xs text-gray-500">
         Click for details
-      </div>
+      </div> */}
     </motion.div>
   );
 };
