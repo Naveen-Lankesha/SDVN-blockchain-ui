@@ -7,10 +7,10 @@ export interface Vehicle {
   trustScoreReplay: number;
   overallTrustScore: number;
   location: {
-    latitude: number;
-    longitude: number;
+    latitude: number | null;
+    longitude: number | null;
   };
-  speed: number;
+  speed: number | null;
   status: "active" | "inactive" | "compromised";
   lastUpdate: string;
   detectedAttacks: string[];

@@ -46,7 +46,7 @@ const transformVehicleData = (backendData: BackendVehicleResponse): Vehicle => {
 
   const status =
     registrationStatus === "active"
-      ? overallTrustScore < 85
+      ? overallTrustScore < 97
         ? "compromised"
         : "active"
       : "inactive";
@@ -60,14 +60,14 @@ const transformVehicleData = (backendData: BackendVehicleResponse): Vehicle => {
     trustScoreReplay,
     overallTrustScore,
     location: {
-      latitude: 6.9271 + (Math.random() - 0.5) * 0.1,
-      longitude: 79.8612 + (Math.random() - 0.5) * 0.1,
+      latitude: 0,
+      longitude: 0,
     },
-    speed: Math.floor(Math.random() * 80) + 20,
+    speed: 0,
     status,
     lastUpdate: createdAt,
     detectedAttacks,
-    blockchainTransactions: Math.floor(Math.random() * 1000) + 100,
+    blockchainTransactions: 0,
   };
 };
 

@@ -21,7 +21,7 @@ function App() {
     // Auto-refresh every 30 seconds
     const interval = setInterval(() => {
       refreshData();
-    }, 30000);
+    }, 300000);
 
     return () => clearInterval(interval);
   }, []);

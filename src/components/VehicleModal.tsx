@@ -167,8 +167,12 @@ const VehicleModal: FC<VehicleModalProps> = ({ vehicle, isOpen, onClose }) => {
                         <span className="text-sm font-semibold">Location</span>
                       </div>
                       <p className="text-white font-mono text-sm">
-                        {vehicle.location.latitude.toFixed(4)}°N,{" "}
-                        {vehicle.location.longitude.toFixed(4)}°E
+                        {vehicle.location.latitude === 0 ||
+                        vehicle.location.latitude === null
+                          ? "Pending"
+                          : `${vehicle.location.latitude.toFixed(
+                              4
+                            )}°N, ${vehicle.location.longitude?.toFixed(4)}°E`}
                       </p>
                     </div>
 
@@ -178,7 +182,9 @@ const VehicleModal: FC<VehicleModalProps> = ({ vehicle, isOpen, onClose }) => {
                         <span className="text-sm font-semibold">Speed</span>
                       </div>
                       <p className="text-white font-mono text-sm">
-                        {vehicle.speed} km/h
+                        {vehicle.speed === 0 || vehicle.speed === null
+                          ? "Pending"
+                          : `${vehicle.speed} km/h`}
                       </p>
                     </div>
 
@@ -202,7 +208,9 @@ const VehicleModal: FC<VehicleModalProps> = ({ vehicle, isOpen, onClose }) => {
                         </span>
                       </div>
                       <p className="text-white font-mono text-sm">
-                        {vehicle.blockchainTransactions.toLocaleString()}
+                        {vehicle.blockchainTransactions === 0
+                          ? "Pending"
+                          : vehicle.blockchainTransactions.toLocaleString()}
                       </p>
                     </div>
                   </div>

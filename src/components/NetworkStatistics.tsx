@@ -53,19 +53,12 @@ const NetworkStatistics: FC<NetworkStatsProps> = ({ stats }) => {
       color: "text-cyan-400",
       bgColor: "bg-cyan-500/10",
     },
-    {
-      icon: Server,
-      label: "Blockchain Txns",
-      value: stats.blockchainTransactions.toLocaleString(),
-      color: "text-yellow-400",
-      bgColor: "bg-yellow-500/10",
-    },
   ];
 
   return (
     <div className="space-y-6">
       {/* Main Stats Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         {statCards.map((stat, index) => (
           <motion.div
             key={stat.label}
